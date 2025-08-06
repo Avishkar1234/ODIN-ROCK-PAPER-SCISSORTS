@@ -22,3 +22,8 @@ function getHumanChoice() {
         return "Scissors";
     }
 }
+
+// Create a varible to keep track of players and computer score
+let humanScorej= 0;
+let computerScore = 0;
+
