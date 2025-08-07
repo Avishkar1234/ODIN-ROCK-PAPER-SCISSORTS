@@ -9,13 +9,10 @@ function getComputerChoice (){
             return "Scissors";   
         }
     }
-// Prompt the user to enter either Rock, Paper or Scissors
-let choice = prompt("Please enter a choice between Rock ,Paper or Scissors: ");
-choice = choice.toUpperCase();
 
 // Write a function that will get either Rock, Paper or Scissors and returns the same.
 function getHumanChoice() {
-    if( choice == "ROCK") {
+    if(choice == "ROCK") {
         return "Rock";
     } else if(choice == "PAPER") {
         return "Paper";
@@ -28,33 +25,69 @@ function getHumanChoice() {
 let humanScore = 0;
 let computerScore = 0;
 
-// Write a function that takes players and computers choice as arguments and plays a round and announces the winner
-function playRound(humanChoice, computerChoice){
-    if ( humanChoice == "Rock" && computerChoice == "Paper") {
-        console.log("You Won! Rock beats Paper")
-        humanScore += 1;
-    } else if(humanChoice == "Paper" && computerChoice == "Scissors") {
-        console.log("You Lose! Scissors beat Paper")
-        computerScore += 1;
-    } else if( humanChoice == "Scissors" && computerChoice == "Rock"){
-        console.log("You Lose! Rock beats Scissors")
-        computerScore += 1;
-    } else if( humanChoice == "Rock" && computerChoice == "Scissors"){
-        console.log("You Lose! Rock beats Scissors")
-        computerScore += 1;
-    } else if(humanChoice == "Paper" && computerChoice == "Rock") {
-        console.log("You Won! Paper beats Rock")
-        humanScore += 1;
-    } else if(humanChoice == "Scissors" && computerChoice == "Paper") {
-        console.log("You Won! Scissors beat Paper")
-        humanScore += 1;
-    }else{
-        console.log("It's a tie!")
+
+// Write a function that will the user to play the game for five rounds and increments the score based on who wins the game.
+function playGame() {
+
+    
+    // Write a function that takes players and computers choice as arguments and plays a round and announces the winner
+    function playRound(humanChoice, computerChoice){
+
+        if (humanChoice == "Rock" && computerChoice == "Paper") {
+            console.log(`You choose: ${humanChoice} \nComputer choose: ${computerChoice}`)
+            console.log("You Loose! Paper beats Rock")
+            humanScore += 1;
+        } else if(humanChoice == "Paper" && computerChoice == "Scissors") {
+            console.log(`You choose: ${humanChoice} \nComputer choose: ${computerChoice}`)
+            console.log("You Lose! Scissors beat Paper")
+            computerScore += 1;
+        } else if( humanChoice == "Scissors" && computerChoice == "Rock"){
+            console.log(`You choose: ${humanChoice} \nComputer choose: ${computerChoice}`)
+            console.log("You Lose! Rock beats Scissors")
+            computerScore += 1;
+        } else if( humanChoice == "Rock" && computerChoice == "Scissors"){
+            console.log(`You choose: ${humanChoice} \nComputer choose: ${computerChoice}`)
+            console.log("You Won! Rock beats Scissors")
+            computerScore += 1;
+        } else if(humanChoice == "Paper" && computerChoice == "Rock") {
+            console.log(`You choose: ${humanChoice} \nComputer choose: ${computerChoice}`)
+            console.log("You Won! Paper beats Rock")
+            humanScore += 1;
+        } else if(humanChoice == "Scissors" && computerChoice == "Paper") {
+            console.log(`You choose: ${humanChoice} \nComputer choose: ${computerChoice}`)
+            console.log("You Won! Scissors beat Paper")
+            humanScore += 1;
+        }else{
+            console.log(`You choose: ${humanChoice} \nComputer choose: ${computerChoice}`)
+            console.log("It's a tie!")
+        }
+
     }
+    
+    const humanSelection = getHumanChoice();
+    const computerSelection = getComputerChoice();
+    
+    playRound(humanSelection, computerSelection);
+
+
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
 
-playRound(humanSelection, computerSelection);
+// Prompt the user to enter either Rock, Paper or Scissors
+let choice = prompt("Please enter a choice between Rock ,Paper or Scissors: ").toUpperCase();
 
+for (let i = 0; i <= 4; i++) {
+    playGame();
+    if( i == 4){
+        break;
+    }
+    choice = prompt("Please enter a choice between Rock ,Paper or Scissors: ").toUpperCase();
+}
+
+console.log(`You're score: ${humanScore} \nComputers score: ${computerScore}`)
+
+if (humanScore > computerScore) {
+    console.log("You Won the game")
+}else if( computerScore > humanScore) {
+    console.log("You lost and computer won the game")
+}
