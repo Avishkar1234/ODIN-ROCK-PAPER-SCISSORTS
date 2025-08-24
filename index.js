@@ -25,30 +25,53 @@ function playGame(choice) {
             console.log(`You choose: ${humanChoice} \nComputer choose: ${computerChoice}`)
             console.log("You Loose! Paper beats Rock")
             humanScore += 1;
+
+            div.textContent = `You choose: ${humanChoice} \nComputer choose: ${computerChoice}
+            \nYour score: ${humanScore} \nComputer score: ${computerScore}`
+            div.style.whiteSpace = "pre-line"
         } else if(humanChoice == "Paper" && computerChoice == "Scissors") {
             console.log(`You choose: ${humanChoice} \nComputer choose: ${computerChoice}`)
             console.log("You Lose! Scissors beat Paper")
             computerScore += 1;
+            div.textContent = `You choose: ${humanChoice} \nComputer choose: ${computerChoice}
+            \nYour score: ${humanScore} \nComputer score: ${computerScore}`
+            div.style.whiteSpace = "pre-line";            
         } else if( humanChoice == "Scissors" && computerChoice == "Rock"){
             console.log(`You choose: ${humanChoice} \nComputer choose: ${computerChoice}`)
             console.log("You Lose! Rock beats Scissors")
             computerScore += 1;
+            div.textContent = `You choose: ${humanChoice} \nComputer choose: ${computerChoice}
+            \nYour score: ${humanScore} \nComputer score: ${computerScore}`
+            div.style.whiteSpace = "pre-line"            
         } else if( humanChoice == "Rock" && computerChoice == "Scissors"){
             console.log(`You choose: ${humanChoice} \nComputer choose: ${computerChoice}`)
             console.log("You Won! Rock beats Scissors")
             computerScore += 1;
+            div.textContent = `You choose: ${humanChoice} \nComputer choose: ${computerChoice}
+            \nYour score: ${humanScore} \nComputer score: ${computerScore}`
+            div.style.whiteSpace = "pre-line"            
         } else if(humanChoice == "Paper" && computerChoice == "Rock") {
             console.log(`You choose: ${humanChoice} \nComputer choose: ${computerChoice}`)
             console.log("You Won! Paper beats Rock")
             humanScore += 1;
+            div.textContent = `You choose: ${humanChoice} \nComputer choose: ${computerChoice}
+            Your score: ${humanScore} \nComputer score: ${computerScore}`
+            div.style.whiteSpace = "pre-line"            
         } else if(humanChoice == "Scissors" && computerChoice == "Paper") {
             console.log(`You choose: ${humanChoice} \nComputer choose: ${computerChoice}`)
             console.log("You Won! Scissors beat Paper")
             humanScore += 1;
+            div.textContent = `You choose: ${humanChoice} \nComputer choose: ${computerChoice}
+            \nYour score: ${humanScore} \nComputer score: ${computerScore}`
+            div.style.whiteSpace = "pre-line"            
         }else{
             console.log(`You choose: ${humanChoice} \nComputer choose: ${computerChoice}`)
             console.log("It's a tie!")
+            div.textContent = `You choose: ${humanChoice} \nComputer choose: ${computerChoice}
+            \nYour score: ${humanScore} \nComputer score: ${computerScore}`
+            div.style.whiteSpace = "pre-line"            
         }
+
 
     }
     
@@ -67,18 +90,22 @@ if (humanScore > computerScore) {
     console.log("You lost and computer won the game")
 }
 
+const div = document.createElement("div");
 const rockButton = document.createElement("button")
 const paperButton = document.createElement("button")
 const scissorsButton = document.createElement("button")
 
 rockButton.textContent = "Rock";
 paperButton.textContent = "Paper";
-scissorsButton.textContent = "Scissors"
+scissorsButton.textContent = "Scissors";
 
 document.body.appendChild(rockButton);
 document.body.appendChild(paperButton);
 document.body.appendChild(scissorsButton);
 
+document.body.appendChild(div)
+
 rockButton.addEventListener('click',() => playGame("Rock"));
 paperButton.addEventListener('click',() => playGame("Paper"));
 scissorsButton.addEventListener('click',() => playGame("Scissors"));
+
