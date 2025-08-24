@@ -10,17 +10,6 @@ function getComputerChoice (){
         }
     }
 
-// Write a function that will get either Rock, Paper or Scissors and returns the same.
-// function getHumanChoice() {
-//     if(choice == "ROCK") {
-//         return "Rock";
-//     } else if(choice == "PAPER") {
-//         return "Paper";
-//     } else if (choice == "SCISSORS") {
-//         return "Scissors";
-//     }
-// }
-
 // Create a varible to keep track of players and computer score
 let humanScore = 0;
 let computerScore = 0;
