@@ -11,15 +11,15 @@ function getComputerChoice (){
     }
 
 // Write a function that will get either Rock, Paper or Scissors and returns the same.
-function getHumanChoice() {
-    if(choice == "ROCK") {
-        return "Rock";
-    } else if(choice == "PAPER") {
-        return "Paper";
-    } else if (choice == "SCISSORS") {
-        return "Scissors";
-    }
-}
+// function getHumanChoice() {
+//     if(choice == "ROCK") {
+//         return "Rock";
+//     } else if(choice == "PAPER") {
+//         return "Paper";
+//     } else if (choice == "SCISSORS") {
+//         return "Scissors";
+//     }
+// }
 
 // Create a varible to keep track of players and computer score
 let humanScore = 0;
@@ -27,9 +27,8 @@ let computerScore = 0;
 
 
 // Write a function that will the user to play the game for five rounds and increments the score based on who wins the game.
-function playGame() {
-
-    
+function playGame(choice) { 
+   
     // Write a function that takes players and computers choice as arguments and plays a round and announces the winner
     function playRound(humanChoice, computerChoice){
 
@@ -64,24 +63,11 @@ function playGame() {
 
     }
     
-    const humanSelection = getHumanChoice();
     const computerSelection = getComputerChoice();
     
-    playRound(humanSelection, computerSelection);
+    playRound(choice, computerSelection);
 
 
-}
-
-
-// Prompt the user to enter either Rock, Paper or Scissors
-let choice = prompt("Please enter a choice between Rock ,Paper or Scissors: ").toUpperCase();
-
-for (let i = 0; i <= 4; i++) {
-    playGame();
-    if( i == 4){
-        break;
-    }
-    choice = prompt("Please enter a choice between Rock ,Paper or Scissors: ").toUpperCase();
 }
 
 console.log(`You're score: ${humanScore} \nComputers score: ${computerScore}`)
@@ -91,3 +77,19 @@ if (humanScore > computerScore) {
 }else if( computerScore > humanScore) {
     console.log("You lost and computer won the game")
 }
+
+const rockButton = document.createElement("button")
+const paperButton = document.createElement("button")
+const scissorsButton = document.createElement("button")
+
+rockButton.textContent = "Rock";
+paperButton.textContent = "Paper";
+scissorsButton.textContent = "Scissors"
+
+document.body.appendChild(rockButton);
+document.body.appendChild(paperButton);
+document.body.appendChild(scissorsButton);
+
+rockButton.addEventListener('click',() => playGame("Rock"));
+paperButton.addEventListener('click',() => playGame("Paper"));
+scissorsButton.addEventListener('click',() => playGame("Scissors"));
