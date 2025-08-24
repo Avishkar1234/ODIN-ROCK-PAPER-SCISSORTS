@@ -23,8 +23,8 @@ function playGame(choice) {
 
         if (humanChoice == "Rock" && computerChoice == "Paper") {
             console.log(`You choose: ${humanChoice} \nComputer choose: ${computerChoice}`)
-            console.log("You Loose! Paper beats Rock")
-            humanScore += 1;
+            console.log("You Lose! Paper beats Rock")
+            computerScore += 1;
 
             div.textContent = `You choose: ${humanChoice} \nComputer choose: ${computerChoice}
             \nYour score: ${humanScore} \nComputer score: ${computerScore}`
@@ -46,7 +46,7 @@ function playGame(choice) {
         } else if( humanChoice == "Rock" && computerChoice == "Scissors"){
             console.log(`You choose: ${humanChoice} \nComputer choose: ${computerChoice}`)
             console.log("You Won! Rock beats Scissors")
-            computerScore += 1;
+            humanScore += 1;
             div.textContent = `You choose: ${humanChoice} \nComputer choose: ${computerChoice}
             \nYour score: ${humanScore} \nComputer score: ${computerScore}`
             div.style.whiteSpace = "pre-line"            
@@ -79,31 +79,18 @@ function playGame(choice) {
     
     playRound(choice, computerSelection);
 
-    playCounter++
     
     
-    if (playCounter >= 5) {
-        if( humanScore > computerScore) {
+    if (humanScore === 5 || computerScore === 5) {
+        if( humanScore === 5) {
             div.textContent = `You Won! \nYour Score: ${humanScore} Computer Score: ${computerScore}`
-        } else if ( computerScore > humanScore) {
-            div.textContent = `You Loose! \nYour Score: ${humanScore} Computer Score: ${computerScore}`
+        } else if ( computerScore === 5) {
+            div.textContent = `You Lose! \nYour Score: ${humanScore} Computer Score: ${computerScore}`
         }
         rockButton.disabled = true;
         paperButton.disabled = true;
         scissorsButton.disabled = true;  
     }
-}
-
-console.log(`You're score: ${humanScore} \nComputers score: ${computerScore}`)
-
-if (humanScore > computerScore) {
-    console.log("You Won the game")
-    div.textContent = `You Won the game! \nYou're score: ${humanScore} \nComputers score: ${computerScore}`
-}else if( computerScore > humanScore) {
-    console.log("You lost and computer won the game")
-    div.textContent = `You lost and computer won the game \nYou're score: ${humanScore} \nComputers score: ${computerScore}`
-} else{
-    div.textContent = `It's a tie! \nYou're score: ${humanScore} \nComputers score: ${computerScore}`
 }
 
 const div = document.createElement("div");
@@ -121,10 +108,6 @@ document.body.appendChild(scissorsButton);
 
 document.body.appendChild(div)
 
-let playCounter = 0;
 rockButton.addEventListener('click',() => playGame("Rock"));
 paperButton.addEventListener('click',() => playGame("Paper"));
 scissorsButton.addEventListener('click',() => playGame("Scissors"));
-
-if( humanScore >)
-
